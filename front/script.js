@@ -7,7 +7,6 @@ if (loginBtn) {
     loginBtn.onclick = handleLogin;
 }
 
-// ---------- LOGIN ----------
 async function handleLogin() {
     const email = document.getElementById("emailInput").value;
     const password = document.getElementById("passwordInput").value;
@@ -31,7 +30,6 @@ async function handleLogin() {
     window.location.href = "user.html";
 }
 
-// ---------- LOAD USER ----------
 async function loadUser() {
     accessToken = localStorage.getItem("accessToken");
     refreshToken = localStorage.getItem("refreshToken");
@@ -55,7 +53,6 @@ async function loadUser() {
 
     const data = await response.json();
 
-    // 🔁 لو السيرفر عمل refresh
     if (data.access_token) {
         localStorage.setItem("accessToken", data.access_token);
     }
@@ -64,7 +61,6 @@ async function loadUser() {
         `Welcome ${data.name} (${data.email})`;
 }
 
-// شغّليها بس بصفحة user.html
 if (window.location.pathname.includes("user.html")) {
     loadUser();
 }
